@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<title>Color Wheel 3</title>
+
+<style>
+
+* {
+margin: 4px;
+}
+
+.container {
+display: grid;
+grid-template-columns:  150px 150px 150px;
+padding: 2px;
+}
+
+.container > div { 
+border: 1px solid black;
+}
+
+.red { 
+display: inline-block;
+border: 1px solid black;
+background-color: #ff0000;
+}
+
+.green { 
+display: inline-block;
+border: 1px solid black;
+background-color: #00ff00;
+}
+
+.blue { 
+display: inline-block;
+border: 1px solid black;
+background-color: #0000ff;
+}
+
+.Rdec { 
+display: inline-block;
+border: 1px solid black;
+
+}
+
+.Gdec { 
+display: inline-block;
+border: 1px solid black;
+
+}
+
+.Bdec { 
+display: inline-block;
+border: 1px solid black;
+
+}
+
+</style>
+</head>
+<body onload="init()">
+<div class="container">
+
+<div id="red" onwheel="R_change(event)">
+<span class="red">
+<p id="R_Text"></p>
+<p id="R_Nom"></p></span>
+<p id="R_Wheel"></p>
+<p id="R_Dec"></p>
+<p id="R_Hex"></p>
+<p id="R_Color"></p>
+
+</div>
+
+<div id="green" onwheel="G_change(event)">
+<span class="green">
+<p id="G_Text"></p>
+<p id="G_Nom"></p>
+</span>
+<p id="G_Wheel"></p>
+<p id="G_Dec"></p>
+<p id="G_Hex"></p>
+<p id="G_Color"></p>
+
+</div>
+
+<div id="blue" onwheel="B_change(event)">
+<span class="blue">
+<p id="B_Text"></p>
+<p id="B_Nom"></p></span>
+<p id="B_Wheel"></p>
+<p id="B_Dec"></p>
+<p id="B_Hex"></p>
+<p id="B_Color"></p>
+
+</div>
+
+<div id="RB">
+<span class="red">
+<p id="RB_RText"></p>
+<p id="RB_red"></p>
+</span>
+<span class="blue">
+<p id="RB_BText"></p>
+<p id="RB_blue"></p>
+</span>
+<span class="Rdec" id="RB_R">
+<p id="RB_R_Dec"></p>
+<p id="RB_redHex"></p>
+</span>
+<span class="Bdec" id="RB_B">
+<p id="RB_B_Dec"></p>
+<p id="RB_blueHex"></p>
+</span>
+
+<p id="RB_Color"></p>
+
+</div>
+
+<div id="RG">
+<span class="red">
+<p id="RG_RText"></p>
+<p id="RG_red"></p></span>
+<span class="green">
+<p id="RG_GText"></p>
+<p id="RG_green"></p></span>
+<span class="Rdec" id="RG_R">
+<p id="RG_R_Dec"></p>
+<p id="RG_redHex"></p>
+</span>
+<span class="Gdec" id="RG_G">
+<p id="RG_G_Dec">
+<p id="RG_greenHex"></p>
+</span>
+<p id="RG_Color"></p>
+
+</div>
+
+<div id="GB">
+<span class="green">
+<p id="GB_GText"></p>
+<p id="GB_green"></p>
+</span>
+<span class="blue">
+<p id="GB_BText"></p>
+<p id="GB_blue"></p>
+</span>
+<span class="Gdec" id="GB_G">
+<p id="GB_G_Dec"></p>
+<p id="GB_greenHex"></p>
+</span>
+<span class="Bdec" id="GB_B">
+<p id="GB_B_Dec"></p>
+<p id="GB_blueHex"></p>
+</span>
+<p id="GB_Color"></p>
+
+</div>
+<div>
+<p id="Rtest"></p>
+</div>
+<div>
+<p id="Gtest"></p>
+</div>
+<div>
+<p id="Btest"></p>
+</div>
+</div>
+
+
+
+<script>
+function init() {
+
+document.getElementById("R_Text").innerHTML = "RED";
+const R_Nom = 255;
+document.getElementById("R_Nom").innerHTML = R_Nom;
+const R_Wheel = 0;
+document.getElementById("R_Wheel").innerHTML = R_Wheel;
+const R_Dec = R_Nom - R_Wheel;
+document.getElementById("R_Dec").innerHTML = R_Dec;
+const R_Hex = R_Dec.toString(16).padStart(2, '0');
+document.getElementById("R_Hex").innerHTML = R_Hex;
+const R_Color = `#` + R_Hex + "00" + "00";
+document.getElementById("R_Color").innerHTML = R_Color;
+document.getElementById("red").style.backgroundColor = R_Color;
+
+document.getElementById("G_Text").innerHTML = "GREEN";
+const G_Nom = 255;
+document.getElementById("G_Nom").innerHTML = G_Nom;
+const G_Wheel = 0;
+document.getElementById("G_Wheel").innerHTML = G_Wheel;
+const G_Dec = G_Nom - G_Wheel;
+document.getElementById("G_Dec").innerHTML = G_Dec;
+const G_Hex = G_Dec.toString(16).padStart(2, '0');
+document.getElementById("G_Hex").innerHTML = G_Hex;
+const G_Color = `#` + "00" + G_Hex + "00";
+document.getElementById("G_Color").innerHTML = G_Color;
+document.getElementById("green").style.backgroundColor = G_Color;
+
+document.getElementById("B_Text").innerHTML = "BLUE";
+const B_Nom = 255;
+document.getElementById("B_Nom").innerHTML = B_Nom;
+const B_Wheel = 0;
+document.getElementById("B_Wheel").innerHTML = B_Wheel;
+const B_Dec = B_Nom - B_Wheel;
+document.getElementById("B_Dec").innerHTML = B_Dec;
+const B_Hex = B_Dec.toString(16).padStart(2, '0');
+document.getElementById("B_Hex").innerHTML = B_Hex;
+const B_Color = `#` + "00" + "00" + B_Hex;
+document.getElementById("B_Color").innerHTML = B_Color;
+document.getElementById("blue").style.backgroundColor = B_Color;
+
+document.getElementById("RG_RText").innerHTML = "RED";
+document.getElementById("RG_GText").innerHTML = "GREEN";
+const RG_red = R_Nom;
+document.getElementById("RG_red").innerHTML = RG_red;
+let RG_R_Dec = R_Dec;
+document.getElementById("RG_R_Dec").innerHTML = RG_R_Dec;
+const RG_green = G_Nom;
+document.getElementById("RG_green").innerHTML = RG_green;
+let RG_G_Dec = G_Dec;
+document.getElementById("RG_G_Dec").innerHTML = RG_G_Dec;
+
+const RG_redHex = RG_red.toString(16).padStart(2, '0');
+document.getElementById("RG_redHex").innerHTML = RG_redHex;
+const RG_greenHex = RG_green.toString(16).padStart(2, '0');
+document.getElementById("RG_greenHex").innerHTML = RG_greenHex;
+
+const RG_Color = `#` + RG_redHex + RG_greenHex + "00";
+document.getElementById("RG_Color").innerHTML = RG_Color;
+document.getElementById("RG").style.backgroundColor = RG_Color;
+
+const RG_R = `#` + RG_redHex + "00" + "00";
+document.getElementById("RG_R").style.backgroundColor = RG_R;
+const RG_G = `#` + "00" + RG_greenHex + "00";
+document.getElementById("RG_G").style.backgroundColor = RG_G;
+
+
+document.getElementById("RB_RText").innerHTML = "RED"; 
+document.getElementById("RB_BText").innerHTML = "BLUE";
+const RB_red = R_Nom;
+document.getElementById("RB_red").innerHTML = RB_red;
+let RB_R_Dec = R_Dec;
+document.getElementById("RB_R_Dec").innerHTML = RB_R_Dec;
+
+const RB_blue = B_Nom;
+document.getElementById("RB_blue").innerHTML = RB_blue;
+let RB_B_Dec = B_Dec;
+document.getElementById("RB_B_Dec").innerHTML = RB_B_Dec;
+
+const RB_redHex = RB_red.toString(16).padStart(2, '0');
+document.getElementById("RB_redHex").innerHTML = RB_redHex;
+const RB_blueHex = RB_blue.toString(16).padStart(2, '0');
+document.getElementById("RB_blueHex").innerHTML = RB_blueHex;
+
+const RB_Color = `#` + RB_redHex + "00" + RB_blueHex;
+document.getElementById("RB_Color").innerHTML = RB_Color;
+document.getElementById("RB").style.backgroundColor = RB_Color;
+let RB_R = `#` + RB_redHex + "00" + "00";
+document.getElementById("RB_R").style.backgroundColor = RB_R;
+let RB_B = `#` + "00" + "00" + RB_blueHex;
+document.getElementById("RB_B").style.backgroundColor = RB_B;
+
+document.getElementById("GB_GText").innerHTML = "GREEN";
+document.getElementById("GB_BText").innerHTML = "BLUE";
+const GB_blue = B_Nom;
+document.getElementById("GB_blue").innerHTML = GB_blue;
+let GB_B_Dec = B_Dec;
+document.getElementById("GB_B_Dec").innerHTML = GB_B_Dec;
+
+const GB_green = G_Nom;
+document.getElementById("GB_green").innerHTML = GB_green;
+let GB_G_Dec = G_Dec;
+document.getElementById("GB_G_Dec").innerHTML = GB_G_Dec;
+
+const GB_blueHex = GB_blue.toString(16).padStart(2, '0');
+document.getElementById("GB_blueHex").innerHTML = GB_blueHex;
+const GB_greenHex = GB_green.toString(16).padStart(2, '0');
+document.getElementById("GB_greenHex").innerHTML = GB_greenHex;
+
+const GB_Color = `#` + "00" + GB_greenHex + GB_blueHex;
+document.getElementById("GB_Color").innerHTML = GB_Color;
+document.getElementById("GB").style.backgroundColor = GB_Color;
+let GB_B = `#` + `00` + `00` + GB_blueHex;
+document.getElementById("GB_B").style.backgroundColor = GB_B;
+let GB_G = `#` + `00` + GB_greenHex + `00`;
+document.getElementById("GB_G").style.backgroundColor = GB_G;
+
+}
+</script>
+<script>
+document.getElementById("red").onclick = Rset;
+
+function Rset() {
+
+Ry = 0;
+
+const R_Nom = 255;
+document.getElementById("R_Nom").innerHTML = R_Nom;
+const R_Wheel = 0;
+document.getElementById("R_Wheel").innerHTML = R_Wheel;
+const R_Dec = R_Nom - R_Wheel;
+document.getElementById("R_Dec").innerHTML = R_Dec;
+const R_Hex = R_Dec.toString(16).padStart(2, '0');
+document.getElementById("R_Hex").innerHTML = R_Hex;
+const R_Color = `#` + R_Hex + "00" + "00";
+document.getElementById("R_Color").innerHTML = R_Color;
+document.getElementById("red").style.backgroundColor = R_Color;
+
+document.getElementById("RB_RText").innerHTML = "RED"; 
+document.getElementById("RB_BText").innerHTML = "BLUE";
+
+const RB_red = document.getElementById("R_Nom").innerHTML;
+document.getElementById("RB_red").innerHTML = RB_red;
+let RB_R_Dec = document.getElementById("R_Dec").innerHTML;      
+document.getElementById("RB_R_Dec").innerHTML = RB_R_Dec;
+
+const RB_blue = document.getElementById("B_Nom").innerHTML;
+document.getElementById("RB_blue").innerHTML = RB_blue;
+let RB_B_Dec = document.getElementById("B_Dec").innerHTML;
+document.getElementById("RB_B_Dec").innerHTML = RB_B_Dec;
+
+const RB_redHex = document.getElementById("R_Hex").innerHTML;
+document.getElementById("RB_redHex").innerHTML = RB_redHex;
+const RB_blueHex = document.getElementById("B_Hex").innerHTML;
+document.getElementById("RB_blueHex").innerHTML = RB_blueHex;
+
+const RB_Color = `#` + RB_redHex + "00" + RB_blueHex;
+document.getElementById("RB_Color").innerHTML = RB_Color;
+document.getElementById("RB").style.backgroundColor = RB_Color;
+
+let RB_R = `#` + RB_redHex + "00" + "00";
+document.getElementById("RB_R").style.backgroundColor = RB_R;
+
+let RG_R_Dec = document.getElementById("R_Dec").innerHTML;
+document.getElementById("RG_R_Dec").innerHTML = RG_R_Dec;
+
+let RG_G_Dec = document.getElementById("G_Dec").innerHTML;
+document.getElementById("RG_G_Dec").innerHTML = RG_G_Dec;
+
+let RG_redHex = document.getElementById("R_Hex").innerHTML;
+document.getElementById("RG_redHex").innerHTML = RG_redHex;
+let RG_R = `#` + RG_redHex + "00" + "00";
+document.getElementById("RG_R").style.backgroundColor = RG_R;
+
+
+let RG_greenHex = document.getElementById("G_Hex").innerHTML;
+document.getElementById("RG_greenHex").innerHTML = RG_greenHex;
+let RG_G = `#` + "00" + RG_greenHex + "00";
+document.getElementById("RG_G").style.backgroundColor = RG_G;
+
+let RG_Color = `#` + RG_redHex + RG_greenHex + `00`;
+document.getElementById("RG_Color").innerHTML = RG_Color;
+document.getElementById("RG").style.backgroundColor = RG_Color;
+
+}
+</script>
+<script>
+
+document.getElementById("green").onclick = Gset;
+
+function Gset() {
+
+Gy = 0;
+document.getElementById("G_Text").innerHTML = "GREEN";
+const G_Nom = 255;
+document.getElementById("G_Nom").innerHTML = G_Nom;
+const G_Wheel = 0;
+document.getElementById("G_Wheel").innerHTML = G_Wheel;
+const G_Dec = G_Nom - G_Wheel;
+document.getElementById("G_Dec").innerHTML = G_Dec;
+const G_Hex = G_Dec.toString(16).padStart(2, '0');
+document.getElementById("G_Hex").innerHTML = G_Hex;
+const G_Color = `#` + "00" + G_Hex + "00";
+document.getElementById("G_Color").innerHTML = G_Color;
+document.getElementById("green").style.backgroundColor = G_Color;
+
+document.getElementById("GB_RText").innerHTML = "GREEN"; 
+document.getElementById("GB_BText").innerHTML = "BLUE";
+
+const GB_green = document.getElementById("G_Nom").innerHTML;
+document.getElementById("GB_green").innerHTML = GB_green;
+
+const GB_blue = document.getElementById("B_Nom").innerHTML;
+document.getElementById("GB_blue").innerHTML = GB_blue;
+
+const GB_greenHex = document.getElementById("G_Hex").innerHTML;
+document.getElementById("GB_greenHex").innerHTML = GB_greenHex;
+let GB_G = `#` + `00` + GB_greenHex + `00`;
+document.getElementById("GB_G").style.backgroundColor = GB_G;
+
+const GB_blueHex = document.getElementById("B_Hex").innerHTML;
+document.getElementById("GB_blueHex").innerHTML = GB_blueHex;
+let GB_B = `#` + `00` + `00` + GB_blueHex; 
+document.getElementById("GB_B").style.backgroundColor = GB_B;
+
+const GB_Color = `#` + "00" + GB_greenHex + GB_blueHex;
+document.getElementById("GB_Color").innerHTML = GB_Color;
+document.getElementById("GB").style.backgroundColor = GB_Color;
+
+let RG_R_Dec = document.getElementById("R_Dec").innerHTML;
+document.getElementById("RG_R_Dec").innerHTML = RG_R_Dec;
+
+let RG_G_Dec = document.getElementById("G_Dec").innerHTML;
+document.getElementById("RG_G_Dec").innerHTML = RG_G_Dec;
+
+let RG_redHex = document.getElementById("R_Hex").innerHTML;
+document.getElementById("RG_redHex").innerHTML = RG_redHex;
+let RG_R = `#` + RG_redHex + "00" + "00";
+document.getElementById("RG_R").style.backgroundColor = RG_R;
+
+
+let RG_greenHex = document.getElementById("G_Hex").innerHTML;
+document.getElementById("RG_greenHex").innerHTML = RG_greenHex;
+let RG_G = `#` + "00" + RG_greenHex + "00";
+document.getElementById("RG_G").style.backgroundColor = RG_G;
+
+let RG_Color = `#` + RG_redHex + RG_greenHex + `00`;
+document.getElementById("RG_Color").innerHTML = RG_Color;
+document.getElementById("RG").style.backgroundColor = RG_Color;
+
+}
+</script>
+<script>
+
+document.getElementById("blue").onclick = Bset;
+
+function Bset() {
+
+By = 0;
+document.getElementById("B_Text").innerHTML = "BLUE";
+const B_Nom = 255;
+document.getElementById("B_Nom").innerHTML = B_Nom;
+const B_Wheel = 0;
+document.getElementById("B_Wheel").innerHTML = B_Wheel;
+const B_Dec = B_Nom - B_Wheel;
+document.getElementById("B_Dec").innerHTML = B_Dec;
+const B_Hex = B_Dec.toString(16).padStart(2, '0');
+document.getElementById("B_Hex").innerHTML = B_Hex;
+const B_Color = `#` + "00" + "00" + B_Hex;
+document.getElementById("B_Color").innerHTML = B_Color;
+document.getElementById("blue").style.backgroundColor = B_Color;
+
+document.getElementById("RB_RText").innerHTML = "RED"; 
+document.getElementById("RB_BText").innerHTML = "BLUE";
+
+const RB_red = document.getElementById("R_Nom").innerHTML;
+document.getElementById("RB_red").innerHTML = RB_red;
+
+const RB_blue = document.getElementById("B_Nom").innerHTML;
+document.getElementById("RB_blue").innerHTML = RB_blue;
+
+const RB_redHex = document.getElementById("R_Hex").innerHTML;
+document.getElementById("RB_redHex").innerHTML = RB_redHex;
+
+const RB_blueHex = document.getElementById("B_Hex").innerHTML;
+document.getElementById("RB_blueHex").innerHTML = RB_blueHex;
+let RB_B = `#`+ `00` + `00` + RB_blueHex;
+document.getElementById("RB_B").style.backgroundColor = RB_B;
+
+const RB_Color = `#` + RB_redHex + "00" + RB_blueHex;
+document.getElementById("RB_Color").innerHTML = RB_Color;
+document.getElementById("RB").style.backgroundColor = RB_Color;
+
+let GB_B_Dec = document.getElementById("B_Dec").innerHTML;
+document.getElementById("GB_B_Dec").innerHTML = GB_B_Dec;
+
+let GB_G_Dec = document.getElementById("G_Dec").innerHTML;
+document.getElementById("GB_G_Dec").innerHTML = GB_G_Dec;
+
+let GB_blueHex = document.getElementById("B_Hex").innerHTML;
+document.getElementById("GB_blueHex").innerHTML = GB_blueHex;
+let GB_B = `#` + "00" + "00" + GB_blueHex;
+document.getElementById("GB_B").style.backgroundColor = GB_B;
+
+
+let GB_greenHex = document.getElementById("G_Hex").innerHTML;
+document.getElementById("GB_greenHex").innerHTML = GB_greenHex;
+let GB_G = `#` + "00" + GB_greenHex + "00";
+document.getElementById("GB_G").style.backgroundColor = GB_G;
+
+let GB_Color = `#` + `00` + GB_greenHex + GB_blueHex;
+document.getElementById("GB_Color").innerHTML = GB_Color;
+document.getElementById("GB").style.backgroundColor = GB_Color;
+
+}
+</script>
+<script>
+
+let Ry = 0;
+
+function R_change(event) {
+Ry += event.deltaY;
+if (Ry <= 0) {
+Ry = 0;
+document.getElementById("R_Wheel").innerHTML = Ry;
+}
+if (Ry >= 25500) {
+Ry = 25500;
+document.getElementById("R_Wheel").innerHTML = Ry;
+}
+document.getElementById("R_Wheel").innerHTML = .01 * Ry;
+let Red = document.getElementById("R_Nom").innerHTML;
+if (Red != 0) {
+let CC = document.getElementById("R_Wheel").innerHTML * 1;
+Red = 1 * (Red - CC);
+document.getElementById("R_Dec").innerHTML = Red;
+let RED = Red.toString(16).padStart(2, '0');
+document.getElementById("R_Hex").innerHTML = RED;
+}
+let BB = "00";
+let GG = "00";
+let RR = document.getElementById("R_Hex").innerHTML;
+let R_Color = `#` + RR + GG + BB;
+document.getElementById("R_Color").innerHTML = R_Color;
+document.getElementById("red").style.backgroundColor = R_Color;
+
+let RB_red = document.getElementById("R_Nom").innerHTML;
+document.getElementById("RB_red").innerHTML = RB_red;
+
+let RB_blue = document.getElementById("B_Nom").innerHTML;
+document.getElementById("RB_blue").innerHTML = RB_blue;
+
+let RB_R_Dec = document.getElementById("R_Dec").innerHTML;
+document.getElementById("RB_R_Dec").innerHTML = RB_R_Dec;
+let RB_redHex = document.getElementById("R_Hex").innerHTML;
+document.getElementById("RB_redHex").innerHTML = RB_redHex;
+
+let RB_B_Dec = document.getElementById("B_Dec").innerHTML;
+document.getElementById("RB_B_Dec").innerHTML = RB_B_Dec;
+let RB_blueHex = document.getElementById("B_Hex").innerHTML;
+document.getElementById("RB_blueHex").innerHTML = RB_blueHex;
+
+let RB_Color = `#` + RB_redHex + `00` + RB_blueHex;
+document.getElementById("RB_Color").innerHTML = RB_Color;
+document.getElementById("RB").style.backgroundColor = RB_Color;
+let RB_R = `#` + RB_redHex + "00" + "00";
+document.getElementById("RB_R").style.backgroundColor = RB_R;
+
+
+let RG_R_Dec = document.getElementById("R_Dec").innerHTML;
+document.getElementById("RG_R_Dec").innerHTML = RG_R_Dec;
+
+let RG_G_Dec = document.getElementById("G_Dec").innerHTML;
+document.getElementById("RG_G_Dec").innerHTML = RG_G_Dec;
+
+let RG_redHex = document.getElementById("R_Hex").innerHTML;
+document.getElementById("RG_redHex").innerHTML = RG_redHex;
+
+let RG_greenHex = document.getElementById("G_Hex").innerHTML;
+document.getElementById("RG_greenHex").innerHTML = RG_greenHex;
+let RG_R = `#` + RG_redHex + "00" + "00";
+document.getElementById("RG_R").style.backgroundColor = RG_R;
+let RG_G = `#` + "00" + RG_greenHex + "00";
+document.getElementById("RG_G").style.backgroundColor = RG_G;
+
+let RG_Color = `#` + RG_redHex + RG_greenHex + `00`;
+document.getElementById("RG_Color").innerHTML = RG_Color;
+document.getElementById("RG").style.backgroundColor = RG_Color;
+document.getElementById("Rtest").innerHTML = Ry;
+}
+</script>
+<script>
+let Gy = 0;
+
+function G_change(event) {
+Gy += event.deltaY;
+if (Gy <= 0) {
+Gy = 0;
+document.getElementById("G_Wheel").innerHTML = Gy;
+}
+if (Gy >= 25500) {
+Gy = 25500;
+document.getElementById("G_Wheel").innerHTML = Gy;
+}
+document.getElementById("G_Wheel").innerHTML = .01 * Gy;
+let Green = document.getElementById("G_Nom").innerHTML;
+if (Green != 0) {
+let CC = document.getElementById("G_Wheel").innerHTML * 1;
+Green = 1 * (Green - CC);
+document.getElementById("G_Dec").innerHTML = Green;
+let GREEN = Green.toString(16).padStart(2, '0');
+document.getElementById("G_Hex").innerHTML = GREEN;
+}
+let BB = "00";
+let GG = document.getElementById("G_Hex").innerHTML;
+let RR = "00";
+let G_Color = `#` + RR + GG + BB;
+document.getElementById("G_Color").innerHTML = G_Color;
+document.getElementById("green").style.backgroundColor = G_Color;
+
+let GB_green = document.getElementById("G_Nom").innerHTML;
+document.getElementById("GB_green").innerHTML = GB_green;
+
+let GB_blue = document.getElementById("B_Nom").innerHTML;
+document.getElementById("GB_blue").innerHTML = GB_blue;
+
+let GB_G_Dec = document.getElementById("G_Dec").innerHTML;
+document.getElementById("GB_G_Dec").innerHTML = GB_G_Dec;
+
+let GB_greenHex = document.getElementById("G_Hex").innerHTML;
+document.getElementById("GB_greenHex").innerHTML = GB_greenHex;
+
+let GB_B_Dec = document.getElementById("B_Dec").innerHTML;
+document.getElementById("GB_B_Dec").innerHTML = GB_B_Dec;
+
+let GB_blueHex = document.getElementById("B_Hex").innerHTML;
+document.getElementById("GB_blueHex").innerHTML = GB_blueHex;
+let GB_B = `#` + `00` + `00` + GB_blueHex;
+document.getElementById("GB_B").style.backgroundColor = GB_B;
+
+let GB_G = `#` + `00` + GB_greenHex + `00`;
+document.getElementById("GB_G").style.backgroundColor = GB_G;
+
+let GB_Color = `#` + `00` + GB_greenHex + GB_blueHex;
+document.getElementById("GB_Color").innerHTML = GB_Color;
+document.getElementById("GB").style.backgroundColor = GB_Color;
+
+
+let RG_G_Dec = document.getElementById("G_Dec").innerHTML;
+document.getElementById("RG_G_Dec").innerHTML = RG_G_Dec;
+
+
+let RG_redHex = document.getElementById("R_Hex").innerHTML;
+document.getElementById("RG_redHex").innerHTML = RG_redHex;
+
+let RG_greenHex = document.getElementById("G_Hex").innerHTML;
+document.getElementById("RG_greenHex").innerHTML = RG_greenHex;
+let RG_R = `#` + RG_redHex + "00" + "00";
+document.getElementById("RG_R").style.backgroundColor = RG_R;
+let RG_G = `#` + "00" + RG_greenHex + "00";
+document.getElementById("RG_G").style.backgroundColor = RG_G;
+
+let RG_Color = `#` + RG_redHex + RG_greenHex + `00`;
+document.getElementById("RG_Color").innerHTML = RG_Color;
+document.getElementById("RG").style.backgroundColor = RG_Color;
+document.getElementById("Gtest").innerHTML = Gy
+}
+</script>
+<script>
+let By = 0;
+
+function B_change(event) {
+By += event.deltaY;
+if (By <= 0) {
+By = 0;
+document.getElementById("B_Wheel").innerHTML = By;
+}
+if (By >= 25500) {
+By = 25500;
+document.getElementById("B_Wheel").innerHTML = By;
+}
+document.getElementById("B_Wheel").innerHTML = .01 * By;
+let Blue = document.getElementById("B_Nom").innerHTML;
+if (Blue != 0) {
+let CC = document.getElementById("B_Wheel").innerHTML * 1;
+Blue = 1 * (Blue - CC);
+document.getElementById("B_Dec").innerHTML = Blue;
+let BLUE = Blue.toString(16).padStart(2, '0');
+document.getElementById("B_Hex").innerHTML = BLUE;
+}
+let BB = document.getElementById("B_Hex").innerHTML;
+let GG = "00";
+let RR = "00";
+let B_Color = `#` + RR + GG + BB;
+document.getElementById("B_Color").innerHTML = B_Color;
+document.getElementById("blue").style.backgroundColor = B_Color;
+
+let RB_red = document.getElementById("R_Nom").innerHTML;
+document.getElementById("RB_red").innerHTML = RB_red;
+
+let RB_blue = document.getElementById("B_Nom").innerHTML;
+document.getElementById("RB_blue").innerHTML = RB_blue;
+
+let RB_R_Dec = document.getElementById("R_Dec").innerHTML;
+document.getElementById("RB_R_Dec").innerHTML = RB_R_Dec;
+let RB_redHex = document.getElementById("R_Hex").innerHTML;
+document.getElementById("RB_redHex").innerHTML = RB_redHex;
+
+let RB_B_Dec = document.getElementById("B_Dec").innerHTML;
+document.getElementById("RB_B_Dec").innerHTML = RB_B_Dec;
+let RB_blueHex = document.getElementById("B_Hex").innerHTML;
+document.getElementById("RB_blueHex").innerHTML = RB_blueHex;
+
+let RB_Color = `#` + RB_redHex + `00` + RB_blueHex;
+document.getElementById("RB_Color").innerHTML = RB_Color;
+document.getElementById("RB").style.backgroundColor = RB_Color;
+let RB_B = `#` + "00" + "00" + RB_blueHex;
+document.getElementById("RB_B").style.backgroundColor = RB_B;
+
+let RB_R = `#` + RB_redHex + "00" + "00";
+document.getElementById("RB_R").style.backgroundColor = RB_R;
+
+
+let GB_B_Dec = document.getElementById("B_Dec").innerHTML;
+document.getElementById("GB_B_Dec").innerHTML = GB_B_Dec;
+
+let GB_G_Dec = document.getElementById("G_Dec").innerHTML;
+document.getElementById("GB_G_Dec").innerHTML = GB_G_Dec;
+
+let GB_blueHex = document.getElementById("B_Hex").innerHTML;
+document.getElementById("GB_blueHex").innerHTML = GB_blueHex;
+
+let GB_greenHex = document.getElementById("G_Hex").innerHTML;
+document.getElementById("GB_greenHex").innerHTML = GB_greenHex;
+
+
+let GB_B = `#` + "00" + "00" + GB_blueHex;
+document.getElementById("GB_B").style.backgroundColor = GB_B;
+let GB_G = `#` + "00" + GB_greenHex + "00";
+document.getElementById("GB_G").style.backgroundColor = GB_G;
+
+let GB_Color = `#` + `00`+ GB_greenHex + GB_blueHex;
+document.getElementById("GB_Color").innerHTML = GB_Color;
+document.getElementById("GB").style.backgroundColor = GB_Color;
+document.getElementById("Btest").innerHTML = By;
+}
+
+</script>
+
+
+</body>
+</html>
