@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+
+<title>
+DOM 2.1
+</title>
+<style>
+.container {
+display: grid;
+grid-template-columns: repeat(6, 120px);
+
+
+}
+ 
+.container div {
+display: inline;
+
+border: 1px solid blue;
+height: 120px;
+
+}
+
+p {
+margin: 2px;
+border: 1px solid green;
+}
+</style>
+
+</head>
+<body>
+<div class="container">
+<div id="Aa">
+<p id="p_Aa"></p>
+<p id="p_AaR"></p>
+<p id="p_AaG"></p>
+<p id="p_AaB"></p>
+</div>
+
+
+
+</div>
+
+
+<script>
+const P_Aa = document.getElementById("p_Aa");
+const P_AaR = document.getElementById("p_AaR");
+const P_AaG = document.getElementById("p_AaG");
+const P_AaB = document.getElementById("p_AaB");
+
+
+document.addEventListener("DOMContentLoaded", function () {
+let Aa = 0;
+let AaR = 255;
+let AaG = 255;
+let AaB = 255;
+
+P_AaR.innerHTML = `rgb(${AaR}, 0, 0)`;
+P_AaG.innerHTML = `rgb(0, ${AaG}, 0)`;
+P_AaB.innerHTML = `rgb(0, 0, ${AaB})`;
+P_Aa.innerHTML = Aa;
+
+});
+
+
+
+
+document.getElementById("Aa").onclick = function() {
+let blank = `rgb(255, 255, 255)`;
+let x = 1 + P_Aa.innerHTML * 1;
+P_Aa.innerHTML = x;
+if (x > 3) {
+x = 1;
+P_Aa.innerHTML = x;
+}
+
+if (x == 1) {
+P_AaR.style.backgroundColor = P_AaR.innerHTML;
+P_AaG.style.backgroundColor = blank;
+P_AaB.style.backgroundColor = blank;
+
+} 
+if (x == 2) {
+P_AaR.style.backgroundColor = blank;
+P_AaG.style.backgroundColor = P_AaG.innerHTML;
+P_AaB.style.backgroundColor = blank;
+
+} 
+if (x == 3) {
+P_AaR.style.backgroundColor = blank;
+P_AaG.style.backgroundColor = blank;
+P_AaB.style.backgroundColor = P_AaB.innerHTML;
+
+}} 
+
+
+</script>
+
+</body>
+
+</html>
